@@ -50,7 +50,7 @@ dialog that gives alphabet banners built from vanilla banner patterns.
   pulls `../data` into each jar; `pack.mcmeta` is left out so the loader generates
   a matching one) and adds `/letterbanner`, which calls `letterbanners:create` per
   character. Build both with `cd mod && ./gradlew build`; versions in
-  `mod/gradle.properties`. Loom 1.18 refuses to load on anything older than a
+  `mod/gradle.properties`. Loom 1.18+ refuses to load on anything older than a
   JDK 25, so the Gradle **daemon** needs one too, not just the compile toolchain:
   `mod/gradle/gradle-daemon-jvm.properties` pins it to 25 and carries the foojay
   download URLs, so Gradle fetches its own daemon JVM and `JAVA_HOME` does not

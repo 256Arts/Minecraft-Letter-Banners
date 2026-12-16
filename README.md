@@ -87,7 +87,7 @@ One `./gradlew build` builds both jars. Everything but the entry point is plain
 Minecraft code, so both loader projects compile the same sources out of
 `mod/common/` and only their manifest and their one entry-point class differ.
 
-Built against Minecraft 26.3, Fabric API 0.160.6 and NeoForge 26.3.0.3-beta; the
+Built against Minecraft 26.4, Fabric API 0.169.4 and NeoForge 26.4.0.34-beta; the
 versions live in `mod/gradle.properties`.
 
 ## How it works

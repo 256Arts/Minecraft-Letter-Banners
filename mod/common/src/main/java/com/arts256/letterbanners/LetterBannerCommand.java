@@ -4,7 +4,6 @@ import java.util.Arrays;
 import java.util.Locale;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -12,9 +11,11 @@ import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestLiteralString;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
@@ -48,21 +49,21 @@ public final class LetterBannerCommand {
 			Component.literal("Type some text to spell out."));
 
 	private static final String[] DYE_NAMES = Arrays.stream(DyeColor.values()).map(DyeColor::getSerializedName).toArray(String[]::new);
-	private static final SuggestionProvider<CommandSourceStack> DYE_COLORS = (context, builder) -> SharedSuggestionProvider.suggest(DYE_NAMES, builder);
+	private static final SuggestionProvider<CommandSourceStack> DYE_COLORS = SuggestLiteralString.suggestLiteral(DYE_NAMES);
 
 	private LetterBannerCommand() {
 	}
 
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(Commands.literal("letterbanner")
-				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.executes(context -> openDialog(context.getSource()))
-				.then(Commands.argument("text", StringArgumentType.string())
+				.then(Commands.argument("text", StringArgument.string())
 						.executes(context -> give(context, DyeColor.BLACK, DyeColor.WHITE, "large", Fade.NONE))
-						.then(Commands.argument("textColor", StringArgumentType.word())
+						.then(Commands.argument("textColor", StringArgument.word())
 								.suggests(DYE_COLORS)
 								.executes(context -> give(context, color(context, "textColor"), DyeColor.WHITE, "large", Fade.NONE))
-								.then(Commands.argument("backgroundColor", StringArgumentType.word())
+								.then(Commands.argument("backgroundColor", StringArgument.word())
 										.suggests(DYE_COLORS)
 										.executes(context -> give(context, color(context, "textColor"), color(context, "backgroundColor"), "large", Fade.NONE))
 										.then(size("large"))
@@ -95,7 +96,7 @@ public final class LetterBannerCommand {
 
 	private static int give(CommandContext<CommandSourceStack> context, DyeColor textColor, DyeColor backgroundColor, String size, Fade fade)
 			throws CommandSyntaxException {
-		return giveAndReport(context.getSource(), StringArgumentType.getString(context, "text"), textColor, backgroundColor, size, fade);
+		return giveAndReport(context.getSource(), StringArgument.getString(context, "text"), textColor, backgroundColor, size, fade);
 	}
 
 	/**
@@ -204,7 +205,7 @@ public final class LetterBannerCommand {
 	}
 
 	private static DyeColor color(CommandContext<CommandSourceStack> context, String argument) throws CommandSyntaxException {
-		String name = StringArgumentType.getString(context, argument).toLowerCase(Locale.ROOT);
+		String name = StringArgument.getString(context, argument).toLowerCase(Locale.ROOT);
 		DyeColor color = DyeColor.byName(name, null);
 
 		if (color == null) {

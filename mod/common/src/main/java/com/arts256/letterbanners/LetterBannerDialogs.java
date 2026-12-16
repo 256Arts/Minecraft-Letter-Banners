@@ -17,6 +17,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.server.dialog.Dialog;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.DyeColor;
 
 /**
@@ -392,7 +393,7 @@ public final class LetterBannerDialogs {
 	private static JsonObject swatch(String prefix, DyeColor color) {
 		JsonObject square = new JsonObject();
 		square.addProperty("text", SWATCH);
-		square.addProperty("color", String.format("#%06X", color.getTextureDiffuseColor() & 0xFFFFFF));
+		square.addProperty("color", String.format("#%06X", CommonColors.TEXTURE_TINT_COLORS.pick(color) & 0xFFFFFF));
 
 		JsonArray extra = new JsonArray();
 		extra.add(square);

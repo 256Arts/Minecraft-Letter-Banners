@@ -12,7 +12,7 @@ subprojects {
 	}
 
 	// The newest Minecraft version the build targets goes in every file name
-	// (`letter-banners-fabric-1.1.0+26.3.jar`), so a download says what it runs on.
+	// (`letter-banners-fabric-1.2.0+26.4.jar`), so a download says what it runs on.
 	tasks.withType(Jar).configureEach {
 		archiveVersion = "${project.version}+${project.minecraft_version}"
 	}

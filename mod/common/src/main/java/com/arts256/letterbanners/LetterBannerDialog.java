@@ -5,7 +5,7 @@ import java.util.Optional;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.commands.Commands;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.ComponentUtils;
@@ -36,7 +36,7 @@ public final class LetterBannerDialog {
 	public static void handleCustomClickAction(ServerPlayer player, Identifier id, Optional<Tag> payload) {
 		// Any client can send this packet at any time, so it earns no more trust
 		// than /letterbanner itself, and everything below it is read defensively.
-		if (!LetterBanners.MOD_ID.equals(id.getNamespace()) || !Commands.LEVEL_GAMEMASTERS.check(player.permissions())) {
+		if (!LetterBanners.MOD_ID.equals(id.getNamespace()) || !CommandPermissionLevels.LEVEL_GAMEMASTERS.check(player.permissions())) {
 			return;
 		}
 
