@@ -36,7 +36,11 @@ dialog that gives alphabet banners built from vanilla banner patterns.
   layer stacks come from gamergeeks.net's banner letters/numbers pages, which
   are drawn for exactly that crop.
 - Targets 1.21.6+ (dialogs). Keep `pack.mcmeta` covering old `pack_format` and
-  1.21.9+ `min_format`/`max_format`.
+  1.21.9+ `min_format`/`max_format`. If its floor moves, move
+  `datapack_minecraft_min` in `mod/gradle.properties` with it: CI publishes the
+  data pack for that release through `minecraft_version`, and the jars for
+  `minecraft_version_range`, with `game-version-filter: releases` (mc-publish's
+  default filter cuts a range down to its first major/minor version).
 - Backwards compatibility is not a constraint: every release stays up on GitHub,
   Modrinth and CurseForge, so a player on an older Minecraft version downloads an
   older build. Update to the newest version outright -- no version checks, no
